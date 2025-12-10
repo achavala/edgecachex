@@ -1,0 +1,12 @@
+replicaCount: 2
+
+image:
+  repository: your-ecr-repo/metadata
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources: {}

@@ -1,0 +1,25 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: edgecachex
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/YOUR_ORG/edgecachex
+  ref:
+    branch: main
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: controlplane
+  namespace: edgecachex
+spec:
+  interval: 1m
+  chart:
+    spec:
+      chart: controlplane
+      sourceRef:
+        kind: GitRepository
+        name: edgecachex
+  values: {}

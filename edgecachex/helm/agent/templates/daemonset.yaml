@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edgecachex-agent
+spec:
+  selector:
+    matchLabels:
+      app: edgecachex-agent
+  template:
+    metadata:
+      labels:
+        app: edgecachex-agent
+    spec:
+      containers:
+      - name: agent
+        image: your-ecr-repo/agent:latest
+        ports:
+        - containerPort: 8080
